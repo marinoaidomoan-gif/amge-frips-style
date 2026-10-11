@@ -6,6 +6,7 @@ import MessagesList from '../components/MessagesList.jsx';
 import AdminSidebar from '../components/AdminSidebar.jsx';
 import DashboardOverview from '../components/DashboardOverview.jsx';
 import DeleteButton from '../components/DeleteButton.jsx';
+import { formatPrice } from '../lib/format.js';
 
 const titles = { dashboard: 'Tableau de bord', products: 'Produits', messages: 'Messages' };
 
@@ -56,7 +57,7 @@ export default function AdminDashboard() {
 
         {error && <p className="text-sm text-red-600 mb-4">{error}</p>}
 
-        {view === 'dashboard' && <DashboardOverview />}
+        {view === 'dashboard' && <DashboardOverview onNavigate={setView} />}
         {view === 'messages' && <MessagesList />}
 
         {view === 'products' && (
@@ -73,20 +74,39 @@ export default function AdminDashboard() {
             ) : products.length === 0 ? (
               <p className="text-charcoal/60 dark:text-offwhite/60">Aucun produit pour le moment.</p>
             ) : (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {products.map((p) => (
-                  <div key={p._id} className="border border-charcoal/10 dark:border-offwhite/10 bg-offwhite dark:bg-charcoal-light">
-                    {p.imageUrl && <img src={`${ASSET_URL}${p.imageUrl}`} alt={p.name} className="w-full h-48 object-cover" />}
-                    <div className="p-4">
-                      <div className="flex items-center justify-between mb-1">
-                        <p className="font-medium">{p.name}</p>
-                        <span className={`text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 ${p.category === 'Neuf' ? 'bg-gold/20 text-gold-deep' : 'bg-blush text-charcoal'}`}>
+                  <div
+                    key={p._id}
+                    className="flex flex-col border border-charcoal/10 dark:border-offwhite/10 bg-offwhite dark:bg-charcoal-light"
+                  >
+                    <div className="aspect-[4/5] w-full overflow-hidden bg-blush-soft dark:bg-charcoal">
+                      {p.imageUrl && (
+                        <img src={`${ASSET_URL}${p.imageUrl}`} alt={p.name} className="w-full h-full object-cover" />
+                      )}
+                    </div>
+
+                    <div className="flex flex-col flex-1 p-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <p className="font-medium truncate">{p.name}</p>
+                        <span
+                          className={`shrink-0 text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 ${
+                            p.category === 'Neuf' ? 'bg-gold/20 text-gold-deep' : 'bg-blush text-charcoal'
+                          }`}
+                        >
                           {p.category}
                         </span>
                       </div>
-                      <p className="text-sm text-charcoal/60 dark:text-offwhite/60 mb-3">{p.price} FCFA</p>
-                      <div className="flex items-center justify-between">
-                        <button onClick={() => setEditing(p)} className="text-xs uppercase tracking-[0.1em] py-2 px-3 border border-charcoal/15 dark:border-offwhite/20 hover:border-gold transition-colors">Modifier</button>
+
+                      <p className="text-sm text-charcoal/60 dark:text-offwhite/60 mt-1">{formatPrice(p.price)}</p>
+
+                      <div className="mt-auto pt-4 flex items-center justify-between">
+                        <button
+                          onClick={() => setEditing(p)}
+                          className="text-xs uppercase tracking-[0.1em] py-2 px-3 border border-charcoal/15 dark:border-offwhite/20 hover:border-gold transition-colors"
+                        >
+                          Modifier
+                        </button>
                         <DeleteButton onConfirm={() => handleDelete(p._id)} />
                       </div>
                     </div>

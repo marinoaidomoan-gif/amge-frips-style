@@ -1,5 +1,5 @@
-import { createContext, useContext, useState } from 'react';
-import { loginAdmin } from '../services/api.js';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { loginAdmin, setUnauthorizedHandler } from '../services/api.js';
 
 const AuthContext = createContext();
 
@@ -17,6 +17,11 @@ export function AuthProvider({ children }) {
     setToken(null);
     localStorage.removeItem('amge-token');
   };
+
+  // Session expirée ou invalide : déconnexion automatique, AdminRoute redirige vers /admin/login
+  useEffect(() => {
+    setUnauthorizedHandler(logout);
+  }, []);
 
   return (
     <AuthContext.Provider value={{ token, login, logout }}>

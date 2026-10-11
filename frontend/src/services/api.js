@@ -1,6 +1,18 @@
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 export const ASSET_URL = API_URL.replace('/api', '');
 
+let onUnauthorized = () => {};
+export const setUnauthorizedHandler = (fn) => {
+  onUnauthorized = fn;
+};
+
+// fetch pour les routes protégées : un 401 déclenche la déconnexion automatique
+async function authFetch(url, options = {}) {
+  const res = await fetch(url, options);
+  if (res.status === 401) onUnauthorized();
+  return res;
+}
+
 export const getProducts = async (category) => {
   const query = category ? `?category=${category}` : '';
   const res = await fetch(`${API_URL}/products${query}`);
@@ -26,7 +38,7 @@ export const loginAdmin = async (username, password) => {
 };
 
 export const getMe = async (token) => {
-  const res = await fetch(`${API_URL}/admin/me`, {
+  const res = await authFetch(`${API_URL}/admin/me`, {
     headers: { Authorization: `Bearer ${token}` },
   });
   if (!res.ok) throw new Error('Session invalide.');
@@ -34,7 +46,7 @@ export const getMe = async (token) => {
 };
 
 export const createProduct = async (formData, token) => {
-  const res = await fetch(`${API_URL}/admin/products`, {
+  const res = await authFetch(`${API_URL}/admin/products`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },
     body: formData,
@@ -44,7 +56,7 @@ export const createProduct = async (formData, token) => {
 };
 
 export const updateProduct = async (id, formData, token) => {
-  const res = await fetch(`${API_URL}/admin/products/${id}`, {
+  const res = await authFetch(`${API_URL}/admin/products/${id}`, {
     method: 'PUT',
     headers: { Authorization: `Bearer ${token}` },
     body: formData,
@@ -54,7 +66,7 @@ export const updateProduct = async (id, formData, token) => {
 };
 
 export const deleteProduct = async (id, token) => {
-  const res = await fetch(`${API_URL}/admin/products/${id}`, {
+  const res = await authFetch(`${API_URL}/admin/products/${id}`, {
     method: 'DELETE',
     headers: { Authorization: `Bearer ${token}` },
   });
@@ -75,7 +87,7 @@ export const sendMessage = async ({ name, email, phone, body }) => {
 };
 
 export const getMessages = async (token) => {
-  const res = await fetch(`${API_URL}/admin/messages`, {
+  const res = await authFetch(`${API_URL}/admin/messages`, {
     headers: { Authorization: `Bearer ${token}` },
   });
   if (!res.ok) throw new Error('Erreur lors du chargement des messages.');
@@ -83,7 +95,7 @@ export const getMessages = async (token) => {
 };
 
 export const deleteMessage = async (id, token) => {
-  const res = await fetch(`${API_URL}/admin/messages/${id}`, {
+  const res = await authFetch(`${API_URL}/admin/messages/${id}`, {
     method: 'DELETE',
     headers: { Authorization: `Bearer ${token}` },
   });
@@ -91,7 +103,7 @@ export const deleteMessage = async (id, token) => {
 };
 
 export const getStats = async (token) => {
-  const res = await fetch(`${API_URL}/admin/stats`, {
+  const res = await authFetch(`${API_URL}/admin/stats`, {
     headers: { Authorization: `Bearer ${token}` },
   });
   if (!res.ok) throw new Error('Erreur lors du chargement des statistiques.');
