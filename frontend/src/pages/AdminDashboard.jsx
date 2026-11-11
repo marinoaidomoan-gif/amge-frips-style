@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
-import { getProducts, createProduct, updateProduct, deleteProduct, ASSET_URL } from '../services/api.js';
+import { getProducts, createProduct, updateProduct, deleteProduct } from '../services/api.js';
 import ProductForm from '../components/ProductForm.jsx';
+import ProductAdminCard from '../components/ProductAdminCard.jsx';
 import MessagesList from '../components/MessagesList.jsx';
 import AdminSidebar from '../components/AdminSidebar.jsx';
 import DashboardOverview from '../components/DashboardOverview.jsx';
-import DeleteButton from '../components/DeleteButton.jsx';
-import { formatPrice } from '../lib/format.js';
+import PageBanner from '../components/PageBanner.jsx';
 
 const titles = { dashboard: 'Tableau de bord', products: 'Produits', messages: 'Messages' };
 
@@ -25,6 +25,11 @@ export default function AdminDashboard() {
   };
 
   useEffect(() => { if (view === 'products') loadProducts(); }, [view]);
+
+  const startEditing = (value) => {
+    setEditing(value);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleSubmit = async (formData) => {
     setSubmitting(true);
@@ -46,14 +51,9 @@ export default function AdminDashboard() {
       <AdminSidebar active={view} onChange={setView} onLogout={logout} />
 
       <main className="flex-1 px-8 py-8 bg-blush-soft/40 dark:bg-charcoal min-h-screen">
-        <div className="flex items-center justify-between mb-8">
-          <p className="font-display uppercase tracking-[0.04em] text-xl">{titles[view]}</p>
-          {view === 'products' && (
-            <button onClick={() => setEditing('new')} className="bg-gold text-charcoal px-4 py-2 text-xs uppercase tracking-[0.1em] hover:bg-gold-deep transition-colors">
-              + Ajouter un produit
-            </button>
-          )}
-        </div>
+        {view !== 'products' && (
+          <p className="font-display uppercase tracking-[0.04em] text-xl mb-8">{titles[view]}</p>
+        )}
 
         {error && <p className="text-sm text-red-600 mb-4">{error}</p>}
 
@@ -62,55 +62,47 @@ export default function AdminDashboard() {
 
         {view === 'products' && (
           <>
+            <PageBanner
+              title="Produits"
+              description={
+                loading
+                  ? 'Chargement du catalogue...'
+                  : `${products.length} pièce${products.length > 1 ? 's' : ''} au catalogue`
+              }
+            >
+              <button
+                onClick={() => startEditing('new')}
+                className="bg-gold text-charcoal px-5 py-2.5 uppercase tracking-[0.1em] text-xs hover:bg-gold-deep transition-colors"
+              >
+                + Ajouter un produit
+              </button>
+            </PageBanner>
+
             {editing && (
               <div className="mb-10 p-6 border border-charcoal/10 dark:border-offwhite/10 bg-offwhite dark:bg-charcoal-light">
-                <p className="font-display text-lg mb-4">{editing === 'new' ? 'Nouveau produit' : `Modifier : ${editing.name}`}</p>
-                <ProductForm initialData={editing === 'new' ? null : editing} onSubmit={handleSubmit} onCancel={() => setEditing(null)} submitting={submitting} />
+                <p className="font-display text-lg mb-4">
+                  {editing === 'new' ? 'Nouveau produit' : `Modifier : ${editing.name}`}
+                </p>
+                <ProductForm
+                  initialData={editing === 'new' ? null : editing}
+                  onSubmit={handleSubmit}
+                  onCancel={() => setEditing(null)}
+                  submitting={submitting}
+                />
               </div>
             )}
 
-            {loading ? (
-              <p>Chargement...</p>
-            ) : products.length === 0 ? (
+            {loading ? null : products.length === 0 ? (
               <p className="text-charcoal/60 dark:text-offwhite/60">Aucun produit pour le moment.</p>
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {products.map((p) => (
-                  <div
+                  <ProductAdminCard
                     key={p._id}
-                    className="flex flex-col border border-charcoal/10 dark:border-offwhite/10 bg-offwhite dark:bg-charcoal-light"
-                  >
-                    <div className="aspect-[4/5] w-full overflow-hidden bg-blush-soft dark:bg-charcoal">
-                      {p.imageUrl && (
-                        <img src={`${ASSET_URL}${p.imageUrl}`} alt={p.name} className="w-full h-full object-cover" />
-                      )}
-                    </div>
-
-                    <div className="flex flex-col flex-1 p-4">
-                      <div className="flex items-start justify-between gap-3">
-                        <p className="font-medium truncate">{p.name}</p>
-                        <span
-                          className={`shrink-0 text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 ${
-                            p.category === 'Neuf' ? 'bg-gold/20 text-gold-deep' : 'bg-blush text-charcoal'
-                          }`}
-                        >
-                          {p.category}
-                        </span>
-                      </div>
-
-                      <p className="text-sm text-charcoal/60 dark:text-offwhite/60 mt-1">{formatPrice(p.price)}</p>
-
-                      <div className="mt-auto pt-4 flex items-center justify-between">
-                        <button
-                          onClick={() => setEditing(p)}
-                          className="text-xs uppercase tracking-[0.1em] py-2 px-3 border border-charcoal/15 dark:border-offwhite/20 hover:border-gold transition-colors"
-                        >
-                          Modifier
-                        </button>
-                        <DeleteButton onConfirm={() => handleDelete(p._id)} />
-                      </div>
-                    </div>
-                  </div>
+                    product={p}
+                    onEdit={() => startEditing(p)}
+                    onDelete={() => handleDelete(p._id)}
+                  />
                 ))}
               </div>
             )}

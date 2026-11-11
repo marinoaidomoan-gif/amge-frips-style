@@ -1,7 +1,39 @@
 import { useState } from 'react';
 
-export default function DeleteButton({ onConfirm, label = 'Supprimer' }) {
+export default function DeleteButton({ onConfirm, label = 'Supprimer', variant = 'text' }) {
   const [armed, setArmed] = useState(false);
+
+  if (variant === 'overlay') {
+    if (armed) {
+      return (
+        <div className="flex w-40 gap-2">
+          <button
+            type="button"
+            onClick={onConfirm}
+            className="flex-1 bg-red-600 text-white py-2.5 text-xs uppercase tracking-[0.1em] hover:bg-red-700 transition-colors"
+          >
+            Confirmer
+          </button>
+          <button
+            type="button"
+            onClick={() => setArmed(false)}
+            className="flex-1 border border-offwhite/60 text-offwhite py-2.5 text-xs uppercase tracking-[0.1em] hover:bg-offwhite/10 transition-colors"
+          >
+            Non
+          </button>
+        </div>
+      );
+    }
+    return (
+      <button
+        type="button"
+        onClick={() => setArmed(true)}
+        className="w-40 border border-offwhite/60 text-offwhite py-2.5 text-xs uppercase tracking-[0.1em] hover:bg-red-600 hover:border-red-600 transition-colors"
+      >
+        {label}
+      </button>
+    );
+  }
 
   if (armed) {
     return (
