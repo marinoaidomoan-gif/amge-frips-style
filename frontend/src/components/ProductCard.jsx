@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FaWhatsapp } from 'react-icons/fa';
 import { ASSET_URL } from '../services/api.js';
 import { getWhatsAppLink } from '../utils/whatsapp.js';
+import { formatPrice } from '../lib/format.js';
 
 const ratios = ['aspect-[3/4]', 'aspect-[4/5]', 'aspect-[2/3]', 'aspect-[5/7]'];
 
@@ -37,6 +38,11 @@ export default function ProductCard({ product, index = 0 }) {
           <p className="text-xs uppercase tracking-[0.1em] text-white">{product.price} FCFA</p>
           <span className="text-xs uppercase tracking-[0.1em] text-white border-b border-white/70 pb-1 mt-1">Voir le produit</span>
         </div>
+      </div>
+
+      <div className="[@media(hover:hover)]:hidden p-3 bg-offwhite dark:bg-charcoal-light">
+        <p className="text-sm truncate">{product.name}</p>
+        <p className="text-xs text-gold-deep dark:text-gold mt-0.5">{formatPrice(product.price)}</p>
       </div>
 
       

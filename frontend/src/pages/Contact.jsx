@@ -121,7 +121,7 @@ export default function Contact() {
                 <label htmlFor="name" className={labelClass}>Nom</label>
                 <input id="name" aria-label="Nom" required value={form.name} onChange={update('name')} className={inputClass} placeholder="Votre nom" />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="email" className={labelClass}>E-mail</label>
                   <input id="email" aria-label="E-mail" type="email" required value={form.email} onChange={update('email')} className={inputClass} placeholder="vous@exemple.com" />

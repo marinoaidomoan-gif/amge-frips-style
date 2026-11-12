@@ -42,7 +42,7 @@ export default function AdminLogin() {
         </div>
 
         {/* Carte formulaire, en chevauchement */}
-        <div className="relative md:absolute md:left-0 md:top-1/2 md:-translate-y-1/2 w-full md:w-[360px] bg-offwhite dark:bg-charcoal-light shadow-lift p-12">
+        <div className="relative md:absolute md:left-0 md:top-1/2 md:-translate-y-1/2 w-full md:w-[360px] bg-offwhite dark:bg-charcoal-light shadow-lift p-8 sm:p-12">
           <p className="md:hidden font-display uppercase tracking-[0.15em] text-base text-center mb-8">
             AMGE <span className="text-gold-deep dark:text-gold">Frips&amp;Style</span>
           </p>

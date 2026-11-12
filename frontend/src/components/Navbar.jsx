@@ -36,7 +36,7 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-5">
-        <NavLink to="/" className="font-display uppercase tracking-[0.15em] text-base">
+        <NavLink to="/" className="font-display uppercase tracking-[0.15em] text-sm sm:text-base tracking-[0.1em] sm:tracking-[0.15em]">
           <span className={overHero ? 'text-offwhite' : 'text-charcoal dark:text-offwhite'}>AMGE </span>
           <span className="text-gold-deep dark:text-gold">Frips&amp;Style</span>
         </NavLink>
@@ -88,7 +88,7 @@ export default function Navbar() {
           </a>
         </nav>
 
-        <div className="flex items-center gap-4 md:hidden">
+        <div className="flex items-center gap-4 md:hidden p-2">
           <button onClick={toggleTheme} aria-label="Changer de thème" className={overHero ? 'text-offwhite' : 'text-charcoal dark:text-offwhite'}>
             {theme === 'dark' ? '☀' : '☾'}
           </button>

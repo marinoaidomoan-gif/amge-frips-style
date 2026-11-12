@@ -264,7 +264,7 @@ export default function ProductsManager() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-xl h-full overflow-y-auto bg-offwhite dark:bg-charcoal-light shadow-lift p-8"
+              className="relative w-full max-w-xl h-full overflow-y-auto bg-offwhite dark:bg-charcoal-light shadow-lift p-5 sm:p-8"
             >
               <div className="flex items-start justify-between mb-8">
                 <div>

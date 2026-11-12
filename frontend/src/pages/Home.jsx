@@ -33,7 +33,7 @@ function Hero() {
   const fade = useTransform(scrollY, [0, 520], [1, 0]);
 
   return (
-    <section className="relative h-screen overflow-hidden -mt-20">
+    <section className="relative h-svh min-h-[600px] overflow-hidden -mt-20">
       <motion.div style={{ y }} className="absolute inset-0 -top-24 h-[calc(100%+6rem)] bg-linear-to-br from-charcoal via-charcoal-light to-gold-deep/40">
         {/* TODO: vraie photo — <img src="/images/hero.jpg" alt="" className="w-full h-full object-cover" /> */}
         <div className="absolute inset-0 bg-charcoal/45" />

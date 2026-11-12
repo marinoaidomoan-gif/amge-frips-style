@@ -79,7 +79,7 @@ export default function DashboardOverview({ onNavigate }) {
 
 function WelcomeBanner({ username, unreadMessages, onNavigate }) {
   return (
-    <div className="relative overflow-hidden bg-linear-to-br from-charcoal via-charcoal-light to-gold-deep/40 text-offwhite p-8 mb-8">
+    <div className="relative overflow-hidden bg-linear-to-br from-charcoal via-charcoal-light to-gold-deep/40 text-offwhite p-6 sm:p-8 mb-8">
       <div
         className="absolute inset-0 opacity-[0.06]"
         style={{ backgroundImage: 'radial-gradient(var(--color-gold) 1px, transparent 1px)', backgroundSize: '18px 18px' }}
@@ -91,7 +91,7 @@ function WelcomeBanner({ username, unreadMessages, onNavigate }) {
             ? `Vous avez ${unreadMessages} message${unreadMessages > 1 ? 's' : ''} non lu${unreadMessages > 1 ? 's' : ''}.`
             : 'Aucun nouveau message.'}
         </p>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <button onClick={() => onNavigate?.('products')} className="bg-gold text-charcoal px-5 py-2.5 uppercase tracking-[0.1em] text-xs hover:bg-gold-deep transition-colors">
             + Ajouter un produit
           </button>
