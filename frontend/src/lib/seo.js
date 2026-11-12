@@ -15,6 +15,7 @@ export const CONTACT = {
   address: 'Porto-Novo, Bénin',
   facebookUrl: '#', // TODO
   snapchatUrl: '#', // TODO
+  email: 'aidomoangloria@gmail.com',
 };
 
 export const DELIVERY_ZONES = ['Bénin', 'Burkina Faso', 'Niger', ];
