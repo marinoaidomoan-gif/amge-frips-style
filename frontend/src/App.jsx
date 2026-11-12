@@ -21,13 +21,16 @@ function PublicSite() {
   const location = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [location.pathname]);
 
   return (
     <Layout>
       <GoldVeil key={`veil-${location.pathname}`} />
-      <AnimatePresence mode="wait">
+      <AnimatePresence
+        mode="wait"
+        onExitComplete={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
+      >
         <motion.main
           key={location.pathname}
           variants={pageTransition}
