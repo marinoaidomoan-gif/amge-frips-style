@@ -5,6 +5,7 @@ const messageSchema = new mongoose.Schema({
   email: { type: String, required: true },
   phone: { type: String },
   body: { type: String, required: true },
+  read: { type: Boolean, default: false },
   createdAt: { type: Date, default: Date.now },
 });
 

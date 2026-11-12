@@ -14,6 +14,7 @@ export const getStats = async (req, res) => {
   try {
     const products = await Product.find().select('category createdAt');
     const totalMessages = await Message.countDocuments();
+    const unreadMessages = await Message.countDocuments({ read: { $ne: true } });
 
     const categoryBreakdown = { Neuf: 0, Friperie: 0 };
     products.forEach((p) => {

@@ -28,7 +28,7 @@ export default function DashboardOverview({ onNavigate }) {
 
   return (
     <div>
-      <WelcomeBanner username={username} totalMessages={stats.totalMessages} onNavigate={onNavigate} />
+      <WelcomeBanner username={username} unreadMessages={stats.unreadMessages} onNavigate={onNavigate} />
 
       <div className="grid sm:grid-cols-3 gap-5 mb-8">
         <StatCard label="Produits au catalogue" value={stats.totalProducts} icon={FaTshirt} />
@@ -77,7 +77,7 @@ export default function DashboardOverview({ onNavigate }) {
   );
 }
 
-function WelcomeBanner({ username, totalMessages, onNavigate }) {
+function WelcomeBanner({ username, unreadMessages, onNavigate }) {
   return (
     <div className="relative overflow-hidden bg-linear-to-br from-charcoal via-charcoal-light to-gold-deep/40 text-offwhite p-8 mb-8">
       <div
@@ -87,9 +87,9 @@ function WelcomeBanner({ username, totalMessages, onNavigate }) {
       <div className="relative">
         <p className="font-display text-2xl mb-2">Bonjour{username ? `, ${username}` : ''} !</p>
         <p className="text-offwhite/75 text-sm max-w-md mb-6">
-          {totalMessages > 0
-            ? `Vous avez ${totalMessages} message${totalMessages > 1 ? 's' : ''} à consulter au total.`
-            : 'Aucun message en attente pour le moment.'}
+          {unreadMessages > 0
+            ? `Vous avez ${unreadMessages} message${unreadMessages > 1 ? 's' : ''} non lu${unreadMessages > 1 ? 's' : ''}.`
+            : 'Aucun nouveau message.'}
         </p>
         <div className="flex gap-3">
           <button onClick={() => onNavigate?.('products')} className="bg-gold text-charcoal px-5 py-2.5 uppercase tracking-[0.1em] text-xs hover:bg-gold-deep transition-colors">

@@ -31,3 +31,18 @@ export const deleteMessage = async (req, res) => {
     res.status(500).json({ message: 'Erreur lors de la suppression du message.' });
   }
 };
+
+export const setMessageRead = async (req, res) => {
+  try {
+    const { read } = req.body || {};
+    const message = await Message.findByIdAndUpdate(
+      req.params.id,
+      { read: Boolean(read) },
+      { new: true }
+    );
+    if (!message) return res.status(404).json({ message: 'Message introuvable.' });
+    res.json(message);
+  } catch (err) {
+    res.status(500).json({ message: 'Erreur lors de la mise à jour du message.' });
+  }
+};

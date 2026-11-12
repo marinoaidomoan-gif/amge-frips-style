@@ -109,3 +109,13 @@ export const getStats = async (token) => {
   if (!res.ok) throw new Error('Erreur lors du chargement des statistiques.');
   return res.json();
 };
+
+export const setMessageRead = async (id, read, token) => {
+  const res = await authFetch(`${API_URL}/admin/messages/${id}/read`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ read }),
+  });
+  if (!res.ok) throw new Error('Mise à jour impossible.');
+  return res.json();
+};
