@@ -11,9 +11,9 @@ export const SITE = {
 };
 
 export const CONTACT = {
-  whatsappNumber: '22962686183',
+  whatsappNumber: '+22962686183',
   address: 'Porto-Novo, Bénin',
-  facebookUrl: '#', // TODO
+  facebookUrl: 'https://web.facebook.com/aidomoan.gloriaelcie',
   snapchatUrl: '#', // TODO
   email: 'aidomoangloria@gmail.com',
 };
